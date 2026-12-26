@@ -304,6 +304,16 @@ button.w-en,button.w-en:hover{background:linear-gradient(145deg,#1d2b4d,#12161f)
 .tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.tags i{font-style:normal;font-size:.76rem;padding:3px 11px;border-radius:99px;background:#ffffff12}
 .go{grid-column:1/-1;text-align:center;padding:10px;border-radius:14px;font-weight:800;color:#0D0F12;background:linear-gradient(135deg,#E8CC82,#C9A24B)}
 </style>
+<style id="compact-hero">
+.bn{direction:ltr;display:flex;align-items:center;gap:3%;padding:10px 3.5%;margin-bottom:12px;border:1.5px solid #a98d4e;border-radius:18px;background:linear-gradient(135deg,#13203f,#0d1730);box-shadow:0 8px 22px rgba(0,0,0,.4);aspect-ratio:2.33/1;container-type:inline-size}
+.bn-logo{width:31%;aspect-ratio:1;flex:0 0 31%;border-radius:50%;object-fit:contain;filter:drop-shadow(0 0 7px rgba(240,200,100,.45))}
+.bn-copy{direction:rtl;flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+.bn-stars{align-self:flex-start;padding:2px 3cqw;border:1px solid #8d7a50;border-radius:30px;background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:3.6cqw}
+.bn h1{margin:0;white-space:nowrap;color:#fff;font-size:5.4cqw;font-weight:800;line-height:1.5}
+.bn h1 em{font-style:normal;color:#e9c368}
+.bn-motto{padding:2px 5cqw;border-radius:30px;background:linear-gradient(90deg,#d9ac45,#ffe28b,#d9ac45);color:#111a2b;font-weight:800;font-size:4cqw;box-shadow:0 0 12px rgba(240,200,100,.45)}
+.bn-motto i{font-style:normal;color:#a67c22;margin:0 1.5cqw}
+</style>
 </head>
 <body>
 <main id="app"></main>
@@ -472,7 +482,7 @@ function showContact(){
 }
 
 function learnHub(){
-  screen('تعلّم والعب مع سيليا', home);
+  screen('العب واتعلم', home);
   document.body.classList.add('hub');
   const words=Object.values(data).reduce((n,x)=>n+x.split(',').length,0);
   app.append(el('div','hub-hero','<img src="'+LOGO+'" alt="شعار أكاديمية سيليا"><h1>اختار رحلتك</h1><p>تعلّم، العب، واجمع النجوم</p><span>⭐ '+stars+' نجمة</span>'));
@@ -510,26 +520,10 @@ function storyQ(n,list){
   const d=el('details','face','<summary>📖 شوف القصة</summary>'+storyText(STORIES[n]));
   app.append(g,d);
 }
-// الموضوع|الشرح|أمثلة
-const GRAMMAR=[
-['الضمائر وفعل to be','I تاخد am، و he / she / it تاخد is، و we / you / they تاخد are.',['I am a student.','She is happy.','They are friends.']],
-['المضارع البسيط','للعادات والحقائق. مع he / she / it بنضيف s للفعل، وفي النفي والسؤال بنستخدم do / does.',['He plays football.','I do not like tea.','Does she read?']],
-['المضارع المستمر','لحدث بيحصل دلوقتي: am / is / are + الفعل + ing.',['I am reading now.','They are swimming.']],
-['الماضي البسيط','لحدث خلص. الأفعال المنتظمة بتاخد ed، والشاذة ليها تصريف خاص. النفي والسؤال بـ did + المصدر.',['We played yesterday.','She went home.','Did you see it?']],
-['المستقبل','will للقرار السريع أو التوقع، و be going to للنية أو الخطة.',['I will help you.','I am going to visit Luxor.']],
-['a / an / the','an قبل صوت متحرك، و a قبل صوت ساكن، و the لشيء محدد.',['an apple, an hour','a book, a university','The sun is hot.']],
-['الجمع','غالباً s، و es بعد s / sh / ch / x، وفيه جمع شاذ.',['cats, boxes','city → cities','child → children']],
-['حروف الجر in / on / at','at للساعة، و on لليوم والتاريخ، و in للشهر والسنة.',['at six o\'clock','on Friday','in May, in 2026']],
-['مقارنة الصفات','الصفة القصيرة: er ثم than، و the + est. الطويلة: more و the most.',['Ali is taller than Omar.','This is the most beautiful garden.']]
-];
-function grammarHub(){
-  screen('📘 قواعد اللغة الإنجليزية',englishHub);
-  GRAMMAR.forEach(([t,x,ex])=>app.append(el('details','face','<summary style="font-weight:800;cursor:pointer">'+t+'</summary><p style="line-height:1.9">'+x+'</p>'+ex.map(e=>'<div class="en" style="display:block;text-align:left">'+e+'</div>').join(''))));
-}
 function englishHub(){
   screen('عالم اللغة الإنجليزية', learnHub);
   const g=el('div','list','');
-  g.append(el('button','big gold','<span>🔤</span>الكلمات',wordsHub),el('button','big gold','<span>📖</span>القصص',storiesHub),el('button','big gold','<span>📘</span>قواعد اللغة الإنجليزية',grammarHub));
+  g.append(el('button','big gold','<span>🔤</span>الكلمات',wordsHub),el('button','big gold','<span>📖</span>القصص',storiesHub),el('button','big gold','<span>📘</span>قواعد اللغة الإنجليزية',()=>location.href='grammar.html'));
   const soon=el('button','big','<span>🎬</span>فيديوهات الشرح<small>قريباً</small>');soon.disabled=true;soon.style.opacity=.55;g.append(soon);
   app.append(g,el('div','mfoot','أكاديمية سيليا التعليمية © 2026'));
 }
@@ -558,80 +552,35 @@ function home(){
   const hero = document.createElement('section');
   hero.className = 'hero hero-premium';
   hero.innerHTML = `
-    <div class="hero-actions">
-      <span class="stars-pill">⭐ ${stars} نجمة</span>
-      <span class="badge-pill">أكاديمية سيليا التعليمية</span>
-    </div>
-    <div class="hero-main hero-main-premium">
-      <div class="hero-copy">
-        <div class="hero-kicker">رحلتك نحو التميز تبدأ هنا</div>
-        <h1>أكاديمية <em>سيليا</em> التعليمية</h1>
-        <p class="hero-sub">حصيلة الكلمات الإنجليزية</p>
-        <div class="motto">أمانة <i>•</i> إتقان <i>•</i> نجاح</div>
-      </div>
-      <div class="hero-brand-art">
-        <div class="hero-orbit"></div>
-        <img alt="شعار أكاديمية سيليا" src="${LOGO}" class="hero-logo">
-      </div>
+    <img alt="شعار أكاديمية سيليا" src="${LOGO}" class="bn-logo">
+    <div class="bn-copy">
+      <span class="bn-stars">⭐ ${stars} نجمة</span>
+      <h1>أكاديمية <em>سيليا التعليمية</em></h1>
+      <div class="bn-motto">أمانة <i>▪</i> إتقان <i>▪</i> نجاح</div>
     </div>
   `;
+  hero.className='bn';
   app.append(hero);
 
-  const primaryBtn = document.createElement('button');
-  primaryBtn.type = 'button';
-  primaryBtn.className = 'cta-main cta-premium';
-  primaryBtn.innerHTML = `
-    <span class="cta-icon">🎓</span>
-    <span class="cta-text">
-      <strong>تعلّم والعب مع سيليا</strong>
-      <small>اللغة الإنجليزية والرياضيات في مكان واحد</small>
-    </span>
-    <span class="cta-arrow">←</span>
-  `;
-  primaryBtn.onclick = learnHub;
-  app.append(primaryBtn);
-
-  const navGrid = document.createElement('div');
-  navGrid.className = 'nav-grid nav-grid-premium';
-
-  const siteLink = document.createElement('a');
-  siteLink.className = 'cta-main cta-premium site-link-cta';
-  siteLink.href = SITE_URL;
-  siteLink.target = '_blank';
-  siteLink.rel = 'noopener';
-  siteLink.innerHTML = `<span class="cta-icon">🌐</span><span class="cta-text"><strong>زور موقعنا</strong><small>تعرّف على أكاديمية سيليا وخدماتها</small></span><span class="cta-arrow">↗</span>`;
-
-  const videoBtn=el('button','cta-main cta-premium site-link-cta','<span class="cta-icon">▶️</span><span class="cta-text"><strong>شاهد الفيديو التعريفي</strong><small>مين إحنا وبنقدم إيه</small></span><span class="cta-arrow">←</span>',showVideo);
-  videoBtn.type='button';
-  navGrid.append(videoBtn,siteLink);
-  app.append(navGrid);
-
-  const infoCard = document.createElement('section');
-  infoCard.className = 'info-panel info-premium';
-  infoCard.innerHTML = `
-    <div class="info-heading"><span>بيانات التواصل المباشرة</span><span class="info-heading-icon">✦</span></div>
-    ${CONTACT_PHONES.map((p,index)=>`
-      <div class="panel-row">
-        <span>${p.label}</span>
-        <a dir="ltr" href="tel:${p.tel}">${p.display}</a>
-      </div>
-    `).join('')}
-    <div class="panel-row">
-      <span>البريد الإلكتروني</span>
-      <a dir="ltr" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>
-    </div>
-  `;
-  app.append(infoCard);
+  const main=(icon,title,sub,go,off)=>{const x=el('button','cta-main cta-premium','<span class="cta-icon">'+icon+'</span><span class="cta-text"><strong>'+title+'</strong><small>'+sub+'</small></span>'+(off?'':'<span class="cta-arrow">←</span>'),go);x.type='button';if(off){x.disabled=true;x.style.opacity=.55}app.append(x)};
+  main('🔤','اللغة الإنجليزية','كلمات وقصص وقواعد',englishHub);
+  main('🔢','الرياضيات','حساب وهندسة وجبر',()=>location.href='math.html');
+  main('π','Math','الرياضيات بالإنجليزي لمدارس اللغات',()=>location.href='math-en.html');
+  main('🇩🇪','اللغة الألمانية','قريباً',null,true);
+  main('🇫🇷','اللغة الفرنسية','قريباً',null,true);
 
   const bottomNav = document.createElement('nav');
   bottomNav.className = 'bottom-nav';
   bottomNav.setAttribute('aria-label','التنقل الرئيسي');
   bottomNav.innerHTML = `
-    <button type="button" class="bottom-item" data-tab="about"><span>🏛️</span><small>من نحن</small></button>
-    <button type="button" class="bottom-item" data-tab="learn"><span>🎮</span><small>التعلّم</small></button>
     <button type="button" class="bottom-item active" data-tab="home"><span>⌂</span><small>الرئيسية</small></button>
-    <button type="button" class="bottom-item" data-tab="contact"><span>☎</span><small>تواصل</small></button>
+    <button type="button" class="bottom-item" data-tab="learn"><span>🎮</span><small>العب واتعلم</small></button>
+    <button type="button" class="bottom-item" data-tab="site"><span>🌐</span><small>زور موقعنا</small></button>
+    <button type="button" class="bottom-item" data-tab="about"><span>🏛️</span><small>من نحن</small></button>
+    <button type="button" class="bottom-item" data-tab="contact"><span>☎</span><small>تواصل معنا</small></button>
   `;
+  bottomNav.style.gridTemplateColumns='repeat(5,1fr)';
+  bottomNav.querySelector('[data-tab="site"]').onclick=()=>window.open(SITE_URL,'_blank','noopener');
   bottomNav.querySelector('[data-tab="about"]').onclick=showAbout;
   bottomNav.querySelector('[data-tab="learn"]').onclick=learnHub;
   bottomNav.querySelector('[data-tab="home"]').onclick=home;
