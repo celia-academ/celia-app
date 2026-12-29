@@ -1,4 +1,4 @@
-const C='celia-v24';
+const C='celia-v27';
 const FILES=['./','index.html','math.html','math-en.html','grammar.html','grammar-data.js','intro.jpg','stories.js','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 // يمسح نسخ الكاش القديمة الخاصة بالتطبيق فقط، ولا يلمس LocalStorage
