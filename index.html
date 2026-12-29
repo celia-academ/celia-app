@@ -520,10 +520,20 @@ function storyQ(n,list){
   const d=el('details','face','<summary>📖 شوف القصة</summary>'+storyText(STORIES[n]));
   app.append(g,d);
 }
+function readingHub(){
+  screen('📖 قصص الريدنج',englishHub);const g=el('div','list','');
+  ['الأول','الثاني','الثالث'].forEach((name,k)=>{const n=k+1;
+    const box=el('div','face','<h2>Reading — المستوى '+name+'</h2>');
+    const pdf=el('button','big','📥 تحميل ملف PDF',()=>{const a=document.createElement('a');a.href='reading'+n+'.pdf';a.download='Celia_Reading_Level'+n+'.pdf';document.body.append(a);a.click();a.remove()});
+    const game=el('button','big gold','🎮 فتح اللعبة',()=>location.href='reading'+n+'.html');
+    box.append(pdf,' ',game);g.append(box)});
+  g.append(el('button','big','<span>📚</span>القصص التفاعلية (20 قصة)',storiesHub));
+  app.append(g);
+}
 function englishHub(){
   screen('عالم اللغة الإنجليزية', learnHub);
   const g=el('div','list','');
-  g.append(el('button','big gold','<span>🔤</span>الكلمات',wordsHub),el('button','big gold','<span>📖</span>القصص',storiesHub),el('button','big gold','<span>📘</span>قواعد اللغة الإنجليزية',()=>location.href='grammar.html'));
+  g.append(el('button','big gold','<span>🔤</span>الكلمات',wordsHub),el('button','big gold','<span>📖</span>القصص',readingHub),el('button','big gold','<span>📘</span>قواعد اللغة الإنجليزية',()=>location.href='grammar.html'));
   const soon=el('button','big','<span>🎬</span>فيديوهات الشرح<small>قريباً</small>');soon.disabled=true;soon.style.opacity=.55;g.append(soon);
   app.append(g,el('div','mfoot','أكاديمية سيليا التعليمية © 2026'));
 }
