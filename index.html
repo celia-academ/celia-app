@@ -393,7 +393,7 @@ function mathStyle(){
   const h=el('div','mbrand','<img src="'+LOGO+'" alt="شعار أكاديمية سيليا"><div><h1>أكاديمية سيليا التعليمية</h1><small>عالم اللغة الإنجليزية التفاعلي</small></div>');
   h.append(el('button','','⌂ العودة إلى الصفحة الرئيسية',home));app.append(h);
 }
-function screen(title,back){view++;lvl=back===home?1:back===learnHub?2:back===englishHub?3:back===wordsHub||back===storiesHub?4:5;app.innerHTML='';document.body.classList.remove('hub');const eng=back!==home;document.body.classList.toggle('eng',eng);if(eng)mathStyle();const t=el('div','top','<h2>'+title+'</h2>');if(back)t.append(el('button','','رجوع',back));app.append(t)}
+function screen(title,back){view++;lvl=back===home?1:back===learnHub?2:back===englishHub?3:back===wordsHub||back===storiesHub?4:5;app.innerHTML='';document.body.classList.remove('hub');const eng=back!==home||title==='عالم اللغة الإنجليزية';document.body.classList.toggle('eng',eng);if(eng)mathStyle();const t=el('div','top','<h2>'+title+'</h2>');if(back)t.append(el('button','','رجوع',back));app.append(t)}
 
 const SITE_URL = 'https://celia-academ.github.io/celia-academ/';
 const CONTACT_EMAIL = 'celiaacademy@gmail.com';
@@ -543,11 +543,14 @@ function readingHub(){
   app.append(g);
 }
 function englishHub(){
-  screen('عالم اللغة الإنجليزية', learnHub);
-  const g=el('div','list','');
-  g.append(el('button','big gold','<span><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#e8cc82" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="box-sizing:content-box;padding:12px;border-radius:18px;background:#0d0f18;border:1px solid #c9a24b"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg></span>زوّد حصيلة كلماتك',wordsHub),el('button','big gold','<span><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#e8cc82" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="box-sizing:content-box;padding:12px;border-radius:18px;background:#0d0f18;border:1px solid #c9a24b"><path d="M12 6C10 4 6 4 3 5v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14"/></svg></span>Reading',readingHub),el('button','big gold','<span><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#e8cc82" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="box-sizing:content-box;padding:12px;border-radius:18px;background:#0d0f18;border:1px solid #c9a24b"><path d="M7 8h10a5 5 0 0 1 5 5v2a3 3 0 0 1-5.5 1.6L15.5 15h-7l-1 1.6A3 3 0 0 1 2 15v-2a5 5 0 0 1 5-5zM7 10v4M5 12h4M16 11h.01M18 13h.01M12 8V4"/></svg></span>ألعاب واختبارات القواعد',()=>location.href='grammar.html'));
-  const soon=el('button','big','<span><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#e8cc82" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="box-sizing:content-box;padding:12px;border-radius:18px;background:#0d0f18;border:1px solid #c9a24b"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span>فيديوهات الشرح<small>قريباً</small>');soon.disabled=true;soon.style.opacity=.55;g.append(soon);
-  app.append(g,el('div','mfoot','أكاديمية سيليا التعليمية © 2026'));
+  screen('عالم اللغة الإنجليزية', home);
+  const main=(icon,title,sub,go,off)=>{const x=el('button','cta-main cta-premium','<span class="cta-icon">'+icon+'</span><span class="cta-text"><strong>'+title+'</strong><small>'+sub+'</small></span>'+(off?'':'<span class="cta-arrow">←</span>'),go);x.type='button';if(off){x.disabled=true;x.style.opacity=.55}app.append(x)};
+  main('Aa','Phonics','أصوات الحروف والكلمات',phonicsHub);
+  main('📚','زوّد حصيلة كلماتك','بطاقات واختبارات وإملاء',wordsHub);
+  main('📖','Reading','قصص ومستويات القراءة',readingHub);
+  main('🎮','ألعاب واختبارات القواعد','Grammar',()=>location.href='grammar.html');
+  main('🎬','فيديوهات الشرح','قريباً',null,true);
+  app.append(el('div','mfoot','أكاديمية سيليا التعليمية © 2026'));
 }
 function wordsHub(){
   screen('الكلمات', englishHub);
@@ -623,9 +626,34 @@ function goUp(){const s=document.getElementById('sheet-overlay');if(s){s.remove(
 const depth=()=>(history.state&&history.state.d)||0;
 document.addEventListener('click',()=>{for(let d=depth()+1;d<=level();d++)history.pushState({d},'')});
 addEventListener('popstate',()=>{const t=depth();if(level()<=t){if(t>0)history.back();return}for(let n=0;n<5&&level()>t;n++)goUp()});
-if(location.hash==='#learn'||depth()===1){history.replaceState(history.state,'',location.pathname+location.search);learnHub()}else home();
-addEventListener('pageshow',e=>{if(e.persisted&&depth()===1)learnHub()});
+function phonicsHub(){
+  screen('🔤 Phonics',englishHub);const g=el('div','list','');
+  const box=el('div','face','<h2>Phonics — المستوى الأول</h2>');
+  const pdf=el('button','big','📥 تحميل ملف PDF',()=>{const a=document.createElement('a');a.href='phonics1.pdf';a.download='Celia_Phonics_Level1.pdf';document.body.append(a);a.click();a.remove()});
+  const game=el('button','big gold','🎮 فتح اللعبة',()=>location.href='phonics1.html');
+  box.append(pdf,' ',game);g.append(box);
+  ['الثاني','الثالث'].forEach(n=>{const c=el('button','big','🔒 المستوى '+n+'<small>قريباً</small>');c.disabled=true;c.style.opacity=.55;g.append(c)});
+  app.append(g);
+}
+const keep=o=>{try{sessionStorage.setItem('celiaView',JSON.stringify(o))}catch(e){}};
+const hubs={home,learnHub,englishHub,wordsHub,storiesHub,readingHub,phonicsHub};
+home=function(){keep({v:'home'});return hubs.home.apply(this,arguments)};
+learnHub=function(){keep({v:'learnHub'});return hubs.learnHub.apply(this,arguments)};
+englishHub=function(){keep({v:'englishHub'});return hubs.englishHub.apply(this,arguments)};
+wordsHub=function(){keep({v:'wordsHub'});return hubs.wordsHub.apply(this,arguments)};
+storiesHub=function(){keep({v:'storiesHub'});return hubs.storiesHub.apply(this,arguments)};
+readingHub=function(){keep({v:'readingHub'});return hubs.readingHub.apply(this,arguments)};
+phonicsHub=function(){keep({v:'phonicsHub'});return hubs.phonicsHub.apply(this,arguments)};
+const menu0=menu,story0=openStory;
+menu=function(){if(cat)keep({v:'menu',cat});return menu0.apply(this,arguments)};
+openStory=function(n){keep({v:'story',n});return story0.apply(this,arguments)};
+(function(){
+  let s={};try{s=JSON.parse(sessionStorage.getItem('celiaView'))||{}}catch(e){}
+  const h=location.hash;if(h){history.replaceState(history.state,'',location.pathname+location.search);if(h==='#home')s={v:'home'};if(h==='#learn')s={v:'learnHub'}}
+  if(s.v==='menu'&&data[s.cat]){cat=s.cat;menu()}else if(s.v==='story')openStory(s.n);else (({learnHub,englishHub,wordsHub,storiesHub,readingHub,phonicsHub})[s.v]||home)();
+  for(let d=depth()+1;d<=level();d++)history.pushState({d},'');
+})();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
-</body>
+<link rel="stylesheet" href="celia.css"></body>
 </html>

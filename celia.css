@@ -1,0 +1,13 @@
+:root{--celia-bg:#0D0F12;--celia-card:#1B1F26;--celia-gold:#C9A24B;--celia-gold2:#E8CC82}
+#celia-bar{position:sticky;top:0;z-index:50;display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px 10px;background:#0D0F12;border-bottom:1px solid var(--celia-gold);direction:rtl}
+#celia-bar a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--celia-gold);color:var(--celia-gold2);text-decoration:none;font-weight:800}
+#celia-bar img{width:40px;height:40px;border-radius:50%}
+html body.celia-reading{background:radial-gradient(circle at 80% -10%,rgba(201,162,75,.16),transparent 45%),#0D0F12;min-height:100vh}
+body.celia-reading nav{position:static;background:var(--celia-card);border:1px solid var(--celia-gold);border-radius:14px;margin:8px auto;max-width:720px}
+body.celia-reading nav button,body.celia-reading nav select{background:#0D0F12;color:var(--celia-gold2);border:1px solid var(--celia-gold);border-radius:12px;min-height:44px}
+
+/* one button colour, same as the home page */
+html body .list button.big:not(.ok):not(.no),html body .grid button.big:not(.ok):not(.no),html body .face button.big:not(.ok):not(.no),html body #app .top button,html body .world,html body #app .grid .card,html body #app .btn,html body #bk,html body .tabs button.on,html body .lv button.on,html body .home .tile,html body #celia-bar a,html body body.celia-reading nav button,html body body.celia-reading .play button{background:linear-gradient(110deg,#ffe48e 0%,#ffc83f 55%,#e8a51c 100%)!important;color:#12203e!important;border-color:#e8a51c!important}
+html body .list button.big *:not(svg):not(path),html body .grid button.big *:not(svg):not(path),html body .world *:not(svg):not(path),html body #app .grid .card *:not(svg):not(path),html body .home .tile *:not(svg):not(path),html body #app .btn *:not(svg):not(path){color:#12203e!important}
+html body #app .cta-premium,html body #app>button.big{background:linear-gradient(110deg,#ffe48e 0%,#ffc83f 55%,#e8a51c 100%)!important;color:#12203e!important;border-color:#e8a51c!important}
+html body #app .cta-premium .cta-text *,html body #app .cta-premium .cta-icon{color:#12203e!important}
